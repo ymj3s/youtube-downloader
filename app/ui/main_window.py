@@ -18,6 +18,7 @@ from tkinter import filedialog, messagebox
 import customtkinter as ctk
 from PIL import Image, ImageOps
 
+from . import theme
 from ..config import Settings, load_settings, save_settings
 from ..core import (
     QUALITY_PRESETS,
@@ -123,7 +124,7 @@ class MainWindow(ctk.CTk):
         info.grid_columnconfigure(1, weight=1)
         self.thumb_label = ctk.CTkLabel(
             info, text="미리보기", width=THUMB_SIZE[0], height=THUMB_SIZE[1],
-            fg_color=("gray85", "gray20"), corner_radius=6, font=self.font_small,
+            fg_color=theme.THUMB_BG, corner_radius=6, font=self.font_small,
         )
         self.thumb_label.grid(row=0, column=0, rowspan=2, padx=12, pady=12)
         self.title_label = ctk.CTkLabel(
@@ -131,7 +132,7 @@ class MainWindow(ctk.CTk):
             anchor="nw", justify="left", wraplength=320,
         )
         self.title_label.grid(row=0, column=1, sticky="nsew", padx=(0, 12), pady=(12, 4))
-        self.meta_label = ctk.CTkLabel(info, text="", font=self.font_small, anchor="nw", justify="left", text_color=("gray30", "gray70"))
+        self.meta_label = ctk.CTkLabel(info, text="", font=self.font_small, anchor="nw", justify="left", text_color=theme.TEXT_MUTED)
         self.meta_label.grid(row=1, column=1, sticky="nsew", padx=(0, 12), pady=(0, 12))
 
         # 옵션
@@ -153,7 +154,7 @@ class MainWindow(ctk.CTk):
         folder.grid(row=3, column=0, sticky="ew", **pad)
         folder.grid_columnconfigure(1, weight=1)
         ctk.CTkLabel(folder, text="저장 폴더", font=self.font).grid(row=0, column=0, padx=(0, 8))
-        self.folder_label = ctk.CTkLabel(folder, text="", font=self.font_small, anchor="w", fg_color=("gray90", "gray17"), corner_radius=6, height=32)
+        self.folder_label = ctk.CTkLabel(folder, text="", font=self.font_small, anchor="w", fg_color=theme.FIELD_BG, corner_radius=6, height=32)
         self.folder_label.grid(row=0, column=1, sticky="ew")
         self.folder_btn = ctk.CTkButton(folder, text="변경", width=70, height=32, font=self.font, command=self._on_choose_folder)
         self.folder_btn.grid(row=0, column=2, padx=(8, 0))
@@ -166,7 +167,7 @@ class MainWindow(ctk.CTk):
         self.download_btn.grid(row=0, column=0, sticky="ew")
         self.cancel_btn = ctk.CTkButton(
             actions, text="취소", width=90, height=40, font=self.font, state="disabled",
-            fg_color=("gray70", "gray30"), hover_color=("gray60", "gray25"), command=self._on_cancel,
+            fg_color=theme.MUTED_BTN, hover_color=theme.MUTED_BTN_HOVER, command=self._on_cancel,
         )
         self.cancel_btn.grid(row=0, column=1, padx=(8, 0))
 
@@ -220,7 +221,7 @@ class MainWindow(ctk.CTk):
         self.cancel_btn.configure(state="normal" if downloading else "disabled")
 
     def _set_status(self, text: str, error: bool = False) -> None:
-        color = ("#c0392b", "#ff6b6b") if error else ("gray10", "gray90")
+        color = theme.ERROR_TEXT if error else theme.TEXT
         self.status_label.configure(text=text, text_color=color)
 
     # ---------- 이벤트 ----------
@@ -409,5 +410,5 @@ class MainWindow(ctk.CTk):
 
 def run() -> None:
     ctk.set_appearance_mode("system")
-    ctk.set_default_color_theme("blue")
+    theme.apply_pink_theme()
     MainWindow().mainloop()
